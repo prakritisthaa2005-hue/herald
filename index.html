@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herald College - Leave Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="logo-section">
+                    <div class="logo-container">
+                        <div class="logo-icon">
+                            <div class="h-bars">
+                                <div class="h-bar h-bar-1"></div>
+                                <div class="h-bar h-bar-2"></div>
+                                <div class="h-bar h-bar-3"></div>
+                            </div>
+                        </div>
+                        <div class="logo-text">
+                            <span class="herald">HERALD</span>
+                            <span class="college">COLLEGE</span>
+                            <span class="kathmandu">KATHMANDU</span>
+                        </div>
+                    </div>
+                    <h1>Leave Management System</h1>
+                    <p>Herald College Kathmandu</p>
+                </div>
+                
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Email address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign In</button>
+                    <div class="form-footer">
+                        <p>Don't have an account? <a href="#" onclick="showPage('registerPage')">Sign up</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="registerPage" class="page">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="logo-section">
+                    <div class="logo-container">
+                        <div class="logo-icon">
+                            <div class="h-bars">
+                                <div class="h-bar h-bar-1"></div>
+                                <div class="h-bar h-bar-2"></div>
+                                <div class="h-bar h-bar-3"></div>
+                            </div>
+                        </div>
+                        <div class="logo-text">
+                            <span class="herald">HERALD</span>
+                            <span class="college">COLLEGE</span>
+                            <span class="kathmandu">KATHMANDU</span>
+                        </div>
+                    </div>
+                    <h1>Join Us</h1>
+                    <p>Herald College Kathmandu</p>
+                </div>
+                
+                <form id="registerForm" class="login-form">
+                    <div class="form-group">
+                        <input type="text" id="firstName" placeholder="First Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="lastName" placeholder="Last Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="regEmail" placeholder="Email address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="regPassword" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign Up</button>
+                    <div class="form-footer">
+                        <p>Already have an account? <a href="#" onclick="showPage('loginPage')">Log in</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboardPage" class="page">
+        <div class="dashboard-container">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-content">
+                    <div class="logo-section">
+                        <div class="logo-icon">
+                            <div class="h-bars">
+                                <div class="h-bar h-bar-1"></div>
+                                <div class="h-bar h-bar-2"></div>
+                                <div class="h-bar h-bar-3"></div>
+                            </div>
+                        </div>
+                        <div class="logo-text">
+                            <span class="herald">HERALD</span>
+                            <span class="college">COLLEGE</span>
+                            <span class="kathmandu">KATHMANDU</span>
+                        </div>
+                    </div>
+                    <nav class="nav">
+                        <a href="#" onclick="showPage('dashboardPage')" class="nav-link active">Home</a>
+                        <a href="#" onclick="showPage('requestPage')" class="nav-link">Apply Request</a>
+                    </nav>
+                    <div class="user-menu">
+                        <span id="userName">Welcome back!</span>
+                        <button onclick="logout()" class="btn btn-secondary">Logout</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Welcome Section -->
+                <section class="welcome-section">
+                    <h1>Welcome back, Jeeshnu!</h1>
+                    <p>Manage your requests in one place.</p>
+                </section>
+
+                <!-- Stats Cards -->
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <h3>Leave Requests</h3>
+                            <p class="stat-number">4</p>
+                        </div>
+                        <div class="stat-icon blue">
+                            📅
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <h3>Late Slips</h3>
+                            <p class="stat-number">1</p>
+                        </div>
+                        <div class="stat-icon red">
+                            📄
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <h3>Attendance</h3>
+                            <p class="stat-number">0</p>
+                        </div>
+                        <div class="stat-icon purple">
+                            ✅
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recent Requests -->
+                <section class="recent-requests">
+                    <h2>Recent Requests</h2>
+                    <div class="request-list">
+                        <div class="request-item">
+                            <div class="status-indicator green"></div>
+                            <div class="request-info">
+                                <p class="request-date">10th Dec, 2025</p>
+                                <p class="request-type">Personal Leave</p>
+                                <span class="request-status">Approved</span>
+                            </div>
+                        </div>
+                        <div class="request-item">
+                            <div class="status-indicator yellow"></div>
+                            <div class="request-info">
+                                <p class="request-date">8th Dec, 2025</p>
+                                <p class="request-type">Late Slip</p>
+                                <span class="request-status">Pending</span>
+                            </div>
+                        </div>
+                        <div class="request-item">
+                            <div class="status-indicator red"></div>
+                            <div class="request-info">
+                                <p class="request-date">5th Dec, 2025</p>
+                                <p class="request-type">Personal Leave</p>
+                                <span class="request-status">Rejected</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Request Page -->
+    <div id="requestPage" class="page">
+        <div class="dashboard-container">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-content">
+                    <div class="logo-section">
+                        <div class="logo-icon">
+                            <div class="h-bars">
+                                <div class="h-bar h-bar-1"></div>
+                                <div class="h-bar h-bar-2"></div>
+                                <div class="h-bar h-bar-3"></div>
+                            </div>
+                        </div>
+                        <div class="logo-text">
+                            <span class="herald">HERALD</span>
+                            <span class="college">COLLEGE</span>
+                            <span class="kathmandu">KATHMANDU</span>
+                        </div>
+                    </div>
+                    <nav class="nav">
+                        <a href="#" onclick="showPage('dashboardPage')" class="nav-link">Home</a>
+                        <a href="#" onclick="showPage('requestPage')" class="nav-link active">Apply Request</a>
+                    </nav>
+                    <div class="user-menu">
+                        <span id="userNameRequest">Welcome back!</span>
+                        <button onclick="logout()" class="btn btn-secondary">Logout</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <div class="request-form-container">
+                    <h1>Apply Request</h1>
+                    
+                    <!-- Request Type Selector -->
+                    <div class="request-type-selector">
+                        <button onclick="selectRequestType('leave')" id="leaveBtn" class="request-type-btn active">Leave Request</button>
+                        <button onclick="selectRequestType('late')" id="lateBtn" class="request-type-btn">Late Slip</button>
+                    </div>
+
+                    <!-- Request Form -->
+                    <form id="requestForm" class="request-form">
+                        <!-- Leave Request Fields -->
+                        <div id="leaveFields" class="form-fields active">
+                            <div class="form-group">
+                                <label>Leave Type</label>
+                                <select id="leaveType">
+                                    <option value="personal">Personal Leave</option>
+                                    <option value="medical">Medical Leave</option>
+                                    <option value="academic">Academic Leave</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Start Date</label>
+                                    <input type="date" id="startDate">
+                                </div>
+                                <div class="form-group">
+                                    <label>End Date</label>
+                                    <input type="date" id="endDate">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Late Slip Fields -->
+                        <div id="lateFields" class="form-fields">
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" id="lateDate">
+                            </div>
+                        </div>
+
+                        <!-- Common Fields -->
+                        <div class="form-group">
+                            <label>Reason</label>
+                            <textarea id="reason" rows="4" placeholder="Please provide a reason for your request..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary full-width">Submit Request</button>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
